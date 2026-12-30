@@ -1,8 +1,6 @@
 import csv
 import sys
 
-## DO NOT ALTER THIS FILE! This is just for your reference, this file will be replaced with real production code by the grader.
-
 data = []
 
 def load_data():

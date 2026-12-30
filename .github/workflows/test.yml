@@ -1,0 +1,30 @@
+name: Run Tests
+
+on: [push, pull_request]
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download original production code
+        run: curl -o ProductionCode/basic_cl.py https://anyaevostinar.github.io/classes/Summer-21/basic_cl.py
+
+      - name: Run test suite with coverage
+        run: |
+          python -m coverage run --source ProductionCode -m unittest discover -s Tests -v
+          python -m coverage report -m
+
+      - name: Style check (pylint)
+        run: |
+          pylint --disable=import-error,too-few-public-methods,bad-indentation,trailing-newlines,missing-final-newline,no-else-return,import-outside-toplevel,trailing-whitespace,line-too-long,broad-exception-caught ProductionCode Tests
