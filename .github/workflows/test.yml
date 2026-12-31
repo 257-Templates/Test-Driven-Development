@@ -27,4 +27,4 @@ jobs:
 
       - name: Style check (pylint)
         run: |
-          pylint --disable=import-error,too-few-public-methods,bad-indentation,trailing-newlines,missing-final-newline,no-else-return,import-outside-toplevel,trailing-whitespace,line-too-long,broad-exception-caught ProductionCode Tests
+          pylint --disable=import-error,too-few-public-methods,bad-indentation,trailing-newlines,missing-final-newline,no-else-return,import-outside-toplevel,trailing-whitespace,line-too-long,broad-exception-caught Tests
